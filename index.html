@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Library</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181715" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside id="side" aria-label="Browse">
+  <h1>Library</h1>
+  <nav id="views"></nav>
+  <div id="facets"></div>
+  <button id="openSettings" class="quiet">Sync &amp; backup</button>
+  <p id="status" role="status"></p>
+</aside>
+<div id="scrim"></div>
+
+<section id="list" aria-label="Notes">
+  <header>
+    <button id="menu" class="icon" aria-label="Browse categories and tags">☰</button>
+    <input id="search" type="search" placeholder="Search your notes" aria-label="Search notes" autocomplete="off">
+    <button id="new" class="primary" title="New note (press n)">New</button>
+  </header>
+  <div class="controls">
+    <label>Sort <select id="sort"><option value="modified">Modified</option><option value="created">Created</option><option value="title">Title</option></select></label>
+    <label>Group <select id="group"><option value="none">None</option><option value="category">Category</option><option value="tag">Tag</option><option value="month">Month</option></select></label>
+  </div>
+  <div id="chips"></div>
+  <div id="results"></div>
+</section>
+
+<main id="editor">
+  <p id="empty">Choose a note, or start a new one.</p>
+  <article id="note" hidden>
+    <header>
+      <button id="back" class="icon" aria-label="Back to list">‹</button>
+      <div class="modes" role="group" aria-label="View">
+        <button data-mode="write">Write</button><button data-mode="preview">Preview</button><button data-mode="split">Split</button>
+      </div>
+      <span id="saved" role="status"></span>
+      <button id="fav" class="icon" aria-label="Favorite" title="Favorite">☆</button>
+      <button id="pin" class="quiet">Pin</button>
+      <button id="trash" class="quiet">Delete</button>
+    </header>
+    <input id="title" placeholder="Title" aria-label="Title" autocomplete="off">
+    <div class="meta">
+      <input id="category" list="catList" placeholder="Category" aria-label="Category" autocomplete="off">
+      <div id="tags"><input id="tagInput" list="tagList" placeholder="Add tag" aria-label="Add tag" autocomplete="off" enterkeyhint="done"></div>
+    </div>
+    <datalist id="catList"></datalist><datalist id="tagList"></datalist>
+    <div class="panes">
+      <textarea id="body" placeholder="Write in Markdown…" aria-label="Note text"></textarea>
+      <div id="preview" class="md"></div>
+    </div>
+    <footer><span id="dates"></span><a id="history" target="_blank" rel="noopener" hidden>Version history</a></footer>
+  </article>
+</main>
+
+<dialog id="settings">
+  <header><h2>Sync &amp; backup</h2><button id="closeSettings" class="quiet">Close</button></header>
+  <h3>Sync with GitHub</h3>
+  <form id="syncForm">
+    <label>Private repository <input id="repo" placeholder="yourname/my-notes" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+    <label>Access token <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" required></label>
+    <div class="row"><button class="primary">Connect and sync</button><button type="button" id="syncNow">Sync now</button><button type="button" id="disconnect" class="quiet">Disconnect</button></div>
+    <p id="syncMsg" role="status"></p>
+  </form>
+  <h3>Backup</h3>
+  <div class="row"><button id="export">Export all notes (.zip)</button><label class="button">Import files<input id="import" type="file" accept=".zip,.md,.markdown,.txt" multiple hidden></label></div>
+  <p id="backupMsg" role="status"></p>
+  <h3>Daily snapshots on this device</h3>
+  <p class="hint">Restoring only adds. Notes that differ come back as copies.</p>
+  <ul id="snaps"></ul>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
